@@ -6,18 +6,14 @@
   --cream: #fffafc;
   --ink: #1a1a1a;
   --white: #fff;
-}
-
-/* styles/small.css */
-:root {
-  --bg-page: #FFF4F7;
-  --bg-surface: #FFFFFF;
-  --bg-accent-soft: #FFE8F0;
-  --ink-primary: #1A1A1A;
-  --ink-muted: #4B4047;
-  --brand-primary: #FF9EBB;
-  --brand-hover: #FF7FA8;
-  --border-subtle: #FFD1DF;
+  --bg-page: #fff4f7;
+  --bg-surface: #fff;
+  --bg-accent-soft: #ffe8f0;
+  --ink-primary: #1a1a1a;
+  --ink-muted: #4b4047;
+  --brand-primary: #ff9ebb;
+  --brand-hover: #ff7fa8;
+  --border-subtle: #ffd1df;
 }
 
 * { box-sizing: border-box; }

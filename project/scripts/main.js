@@ -1,3 +1,5 @@
+import { fetchProducts, formatUGX } from './dataService.js';
+
 const menuButton = document.querySelector('#menu-button');
 const navigation = document.querySelector('#primary-nav');
 
@@ -22,10 +24,6 @@ const dialog = document.querySelector('#product-dialog');
 const dialogContent = document.querySelector('#dialog-content');
 let featuredProducts = [];
 
-function formatPrice(price) {
-  return `UGX ${Number(price).toLocaleString('en-US')}`;
-}
-
 function loadFavorites() {
   try {
     const saved = JSON.parse(localStorage.getItem('napio_favorites_v1'));
@@ -35,7 +33,7 @@ function loadFavorites() {
   }
 }
 
-function cardMarkup(product) {
+export function cardMarkup(product) {
   const savedIds = loadFavorites();
   const isSaved = savedIds.includes(product.id);
   return `
@@ -48,7 +46,7 @@ function cardMarkup(product) {
         <p class="product-category">${product.category}</p>
         <h3>${product.name}</h3>
         <p>${product.finish}</p>
-        <p class="product-price">${formatPrice(product.price)}</p>
+        <p class="product-price">${formatUGX(product.price)}</p>
         <div class="card-actions">
           <button class="details-button" type="button" data-product-id="${product.id}">View details</button>
           <button class="favorite-button${isSaved ? ' saved' : ''}" type="button" data-favorite-id="${product.id}" aria-label="${isSaved ? 'Remove' : 'Add'} ${product.name} ${isSaved ? 'from' : 'to'} favorites" aria-pressed="${isSaved}">${isSaved ? '♥' : '♡'}</button>
@@ -60,11 +58,9 @@ function cardMarkup(product) {
 async function loadFeatured() {
   if (!featuredContainer) return;
   try {
-    const response = await fetch('data/products.json');
-    if (!response.ok) throw new Error(`Unable to load products (${response.status})`);
-    const products = await response.json();
+    const products = await fetchProducts('data/products.json');
     featuredProducts = products.filter((product) => product.featured).slice(0, 4);
-    featuredContainer.innerHTML = featuredProducts.map(cardMarkup).join('');
+    featuredContainer.innerHTML = featuredProducts.map((product) => cardMarkup(product, loadFavorites)).join('');
   } catch (error) {
     if (errorMessage) errorMessage.textContent = 'Our collection could not be loaded. Please refresh the page.';
   }
@@ -81,7 +77,7 @@ document.addEventListener('click', (event) => {
         <h2 id="dialog-title">${product.name}</h2>
         <p>${product.description}</p>
         <dl class="product-details">
-          <div><dt>Price</dt><dd>${formatPrice(product.price)}</dd></div>
+          <div><dt>Price</dt><dd>${formatUGX(product.price)}</dd></div>
           <div><dt>Finish</dt><dd>${product.finish}</dd></div>
           <div><dt>Category</dt><dd>${product.category}</dd></div>
         </dl>`;
