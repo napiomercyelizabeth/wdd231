@@ -6,6 +6,8 @@
     "price": 12000,
     "finish": "High-shine rose tint",
     "featured": true,
+    "image": "images/lip-trio.webp",
+    "imageAlt": "Lip gloss trio with pink and neutral shades",
     "description": "Hydrating lightweight lip gloss with a soft rose sheen for daily wear."
   },
   {
@@ -15,7 +17,9 @@
     "price": 13000,
     "finish": "Sheer berry glaze",
     "featured": true,
-    "description": "Sweet vanilla-berry scent with cushiony non-sticky comfort."
+    "image": "images/lip-gloss-public.webp",
+    "imageAlt": "Clear tube of lip gloss",
+    "description": "Sweet vanilla-berry lip gloss with cushiony, non-sticky comfort."
   },
   {
     "id": "gloss-03",
@@ -24,123 +28,151 @@
     "price": 12500,
     "finish": "Warm peach luster",
     "featured": false,
-    "description": "Sunlit peach tint designed to pair effortlessly with casual outfits."
+    "image": "images/lip-trio.webp",
+    "imageAlt": "Peach and pink shades of lip gloss",
+    "description": "Sunlit peach tint that pairs effortlessly with casual and dressy looks."
   },
   {
     "id": "gloss-04",
     "name": "Coconut Kiss Balm Gloss",
     "category": "Lip Care",
     "price": 11500,
-    "finish": "Clear-to-soft glow",
+    "finish": "Clear shine",
     "featured": false,
-    "description": "Moisture-rich gloss balm ideal for dry lips and on-the-go touch-ups."
+    "image": "images/lip-gloss.webp",
+    "imageAlt": "Clear Coconut Kiss lip gloss",
+    "description": "Moisture-rich clear gloss balm for dry lips and on-the-go touch-ups."
   },
   {
     "id": "gloss-05",
     "name": "Hibiscus Glow Oil",
     "category": "Lip Care",
     "price": 14000,
-    "finish": "Tinted lip oil sheen",
+    "finish": "Ruby-pink lip oil",
     "featured": false,
-    "description": "Nourishing botanical lip oil with a subtle ruby-pink wash."
+    "image": "images/lip-gloss-alt.webp",
+    "imageAlt": "Tinted hibiscus pink lip oil",
+    "description": "Nourishing lip oil with a subtle ruby-pink wash."
+  },
+  {
+    "id": "gloss-06",
+    "name": "Berry Crush Gloss",
+    "category": "Lip Care",
+    "price": 13500,
+    "finish": "Deep berry shine",
+    "featured": false,
+    "image": "images/lip-gloss-alt.webp",
+    "imageAlt": "Deep berry lip gloss in clear packaging",
+    "description": "Bold berry lip gloss with a smooth, glossy finish."
+  },
+  {
+    "id": "gloss-07",
+    "name": "Pink Sugar Gloss",
+    "category": "Lip Care",
+    "price": 12000,
+    "finish": "Soft pink shimmer",
+    "featured": false,
+    "image": "images/different-colors.webp",
+    "imageAlt": "Pink Sugar lip gloss collection",
+    "description": "Sweet pink shimmer gloss for a bright everyday lip look."
+  },
+  {
+    "id": "gloss-08",
+    "name": "Rose & Vanilla Duo",
+    "category": "Lip Care",
+    "price": 21000,
+    "finish": "Two glossy shades",
+    "featured": true,
+    "image": "images/different-colors.webp",
+    "imageAlt": "Two lip gloss shades in pink gift colors",
+    "description": "A coordinated rose and vanilla gloss duo for gifting or everyday style."
   },
   {
     "id": "resin-01",
-    "name": "Floral Initial Keychain",
+    "name": "Floral Resin Keychain",
     "category": "Resin",
     "price": 15000,
     "finish": "Glossy clear resin",
     "featured": true,
-    "description": "Hand-poured resin letter keychain finished with a sturdy metal ring."
+    "image": "images/resin.webp",
+    "imageAlt": "Handmade floral resin keychain",
+    "description": "Hand-poured resin keychain with a glossy finish and sturdy metal ring."
   },
   {
     "id": "resin-02",
-    "name": "Golden Flake Key Holder",
+    "name": "Swirl Resin Desk Pen",
     "category": "Resin",
-    "price": 22000,
-    "finish": "Gold foil & pearl resin",
+    "price": 10000,
+    "finish": "Marbled resin barrel",
     "featured": false,
-    "description": "Wall-ready resin key organizer accented with delicate gold leaf."
+    "image": "images/resin-pen.webp",
+    "imageAlt": "Pen with a handmade marbled resin accent",
+    "description": "Lightweight everyday pen decorated with a custom resin accent."
   },
   {
     "id": "resin-03",
-    "name": "Pastel Swirl Pocket Mirror",
-    "category": "Resin",
-    "price": 25000,
-    "finish": "Marbled pink & cream",
-    "featured": true,
-    "description": "Compact handbag mirror framed in custom swirled resin."
-  },
-  {
-    "id": "resin-04",
-    "name": "Botanical Bookmark Charm",
-    "category": "Resin",
-    "price": 11000,
-    "finish": "Pressed-flower clear coat",
-    "featured": false,
-    "description": "Slim, durable resin bookmark made for students and readers."
-  },
-  {
-    "id": "resin-05",
-    "name": "Pearl Rim Vanity Tray",
+    "name": "Resin Beauty Gift Set",
     "category": "Resin",
     "price": 28000,
-    "finish": "Satin ivory & gold trim",
-    "featured": false,
-    "description": "Small catch-all tray sized for lip glosses, rings, and everyday essentials."
-  },
-  {
-    "id": "resin-06",
-    "name": "Swirl Accent Desk Pen",
-    "category": "Resin",
-    "price": 10000,
-    "finish": "Smooth marbled barrel",
-    "featured": false,
-    "description": "Lightweight everyday pen with a custom resin top detail."
+    "finish": "Mixed resin gift set",
+    "featured": true,
+    "image": "images/resin.webp",
+    "imageAlt": "Handmade resin beauty gift set",
+    "description": "A coordinated gift set featuring a handmade resin accessory."
   },
   {
     "id": "gift-01",
     "name": "Satin Scrunchie Duo",
     "category": "Hair & Gift",
     "price": 9000,
-    "finish": "Soft matte satin",
+    "finish": "Soft satin",
     "featured": false,
-    "description": "Gentle hair scrunchies that reduce tugging and hold styles neatly."
+    "image": "images/satin-scrunchie.webp",
+    "imageAlt": "Soft satin hair scrunchie",
+    "description": "Gentle scrunchies that reduce tugging and hold hairstyles neatly."
   },
   {
     "id": "gift-02",
-    "name": "Pearl Claw Clip",
+    "name": "Pearl Hair Claw Clip",
     "category": "Hair & Gift",
     "price": 12000,
     "finish": "Cream shell grip",
-    "featured": false,
-    "description": "Secure everyday claw clip for quick half-up or twist styles."
+    "featured": true,
+    "image": "images/hair-claw.webp",
+    "imageAlt": "Cream pearl-style hair claw clip",
+    "description": "Secure everyday claw clip for quick half-up and twist hairstyles."
   },
   {
     "id": "gift-03",
-    "name": "Mini Glow Gift Box",
-    "category": "Hair & Gift",
-    "price": 32000,
-    "finish": "Gift-wrapped set",
-    "featured": true,
-    "description": "Curated bundle pairing a lip gloss, scrunchie, and resin keychain."
-  },
-  {
-    "id": "gift-04",
     "name": "Velvet Bow Barrette",
     "category": "Hair & Gift",
     "price": 8500,
-    "finish": "Plush ribbon finish",
+    "finish": "Plush velvet ribbon",
     "featured": false,
-    "description": "Classic bow hair clip adding a neat, feminine finish to any look."
+    "image": "images/velvet-bow.webp",
+    "imageAlt": "Velvet bow hair barrette",
+    "description": "Classic bow hair clip that adds a feminine finish to any look."
+  },
+  {
+    "id": "gift-04",
+    "name": "Lip & Scrunchie Gift Box",
+    "category": "Hair & Gift",
+    "price": 32000,
+    "finish": "Gloss and hair set",
+    "featured": true,
+    "image": "images/different-colors.webp",
+    "imageAlt": "Lip gloss and scrunchie gift box",
+    "description": "A curated gift box pairing a lip gloss shade with a satin scrunchie."
   },
   {
     "id": "gift-05",
-    "name": "Study & Glow Pouch Set",
+    "name": "Beauty Study Pouch Set",
     "category": "Hair & Gift",
     "price": 24000,
-    "finish": "Textured everyday set",
+    "finish": "Lip, hair & writing set",
     "featured": false,
-    "description": "Practical pairing of a resin pen, lip gloss, and hair tie for busy days."
+    "image": "images/resin-pen.webp",
+    "imageAlt": "Beauty and study gift set with lip gloss and resin pen",
+    "description": "A practical gift set pairing a lip gloss, hair accessory, and resin pen."
   }
 ]

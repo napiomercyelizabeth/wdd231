@@ -40,7 +40,10 @@ function cardMarkup(product) {
   const isSaved = savedIds.includes(product.id);
   return `
     <article class="product-card">
-      <div class="product-art" aria-hidden="true"><span>${product.category}</span></div>
+      <div class="product-art">
+        <img src="${product.image}" alt="${product.imageAlt}" width="900" height="900" loading="lazy">
+        <span>${product.category}</span>
+      </div>
       <div class="product-info">
         <p class="product-category">${product.category}</p>
         <h3>${product.name}</h3>
@@ -73,6 +76,7 @@ document.addEventListener('click', (event) => {
     const product = featuredProducts.find((item) => item.id === detailsButton.dataset.productId);
     if (product && dialog && dialogContent) {
       dialogContent.innerHTML = `
+        <img class="dialog-image" src="${product.image}" alt="${product.imageAlt}" width="900" height="900">
         <p class="eyebrow">${product.category}</p>
         <h2 id="dialog-title">${product.name}</h2>
         <p>${product.description}</p>

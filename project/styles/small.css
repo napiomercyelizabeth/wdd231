@@ -165,15 +165,21 @@ main { width: min(1120px, 100%); margin: 0 auto; }
   box-shadow: 0 8px 24px rgba(143,33,79,.07);
 }
 .product-art {
+  position: relative;
   height: 240px;
-  display: grid;
-  place-items: end start;
-  padding: 1rem;
-  background:
-    radial-gradient(circle at 70% 30%, rgba(255,255,255,.9) 0 12%, transparent 13%),
-    linear-gradient(145deg, #ffd6e3, #f294b6);
+  overflow: hidden;
+  background: var(--blush);
+}
+.product-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 .product-art span {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
   background: var(--white);
   border-radius: 999px;
   padding: .35rem .7rem;
@@ -259,6 +265,15 @@ footer {
 }
 footer p { margin: 0; }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.footer-links a { color: var(--white); }
+
 dialog {
   width: min(520px, calc(100% - 2rem));
   border: 2px solid var(--ink);
@@ -336,8 +351,6 @@ dialog::backdrop { background: rgba(26,26,26,.65); }
 .summary-list dt, .summary-list dd { margin: 0; padding: .65rem 0; border-bottom: 1px solid #f1d1dc; }
 .summary-list dt { font-weight: 700; }
 .summary-list dd { overflow-wrap: anywhere; }
-.footer-links { display: flex; gap: 1rem; }
-.footer-links a { color: var(--white); }
 
 @media (min-width: 700px) {
   .site-header { grid-template-columns: 220px 1fr; padding: .75rem 3rem; }
