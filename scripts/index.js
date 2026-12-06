@@ -1,34 +1,98 @@
-const courses = [
-    { subject: 'CSE', number: 110, title: 'Introduction to Programming', credits: 2, completed: true },
-    { subject: 'WDD', number: 130, title: 'Web Fundamentals', credits: 2, completed: true },
-    { subject: 'CSE', number: 111, title: 'Programming with Functions', credits: 2, completed: true },
-    { subject: 'CSE', number: 210, title: 'Programming with Classes', credits: 2, completed: false },
-    { subject: 'WDD', number: 131, title: 'Dynamic Web Fundamentals', credits: 2, completed: true },
-    { subject: 'WDD', number: 231, title: 'Web Frontend Development I', credits: 2, completed: false }
-];
+const courseListContainer = document.querySelector('#course-list');
+const totalCreditsContainer = document.querySelector('#total-credits');
+const filterButtons = document.querySelectorAll('.filter-buttons button');
+const dialog = document.querySelector('#course-dialog');
+const dialogContent = document.querySelector('#course-dialog-content');
+const dialogClose = document.querySelector('#course-dialog-close');
 
-const courseListContainer = document.getElementById('course-list');
-const totalCreditsContainer = document.getElementById('total-credits');
+let courses = [];
 
-function displayCourses(filteredCourses) {
-    courseListContainer.innerHTML = '';
-    filteredCourses.forEach(course => {
-        const card = document.createElement('div');
-        card.classList.add('course-card');
-        if (course.completed) card.classList.add('completed');
-        card.innerHTML = `<h3>${course.subject} ${course.number}</h3><p>${course.title}</p><p>Credits: ${course.credits}</p>`;
-        courseListContainer.appendChild(card);
-    });
-
-    const totalCredits = filteredCourses.reduce((sum, course) => sum + course.credits, 0);
-    totalCreditsContainer.textContent = `Total Credits: ${totalCredits}`;
+function getSavedFilter() {
+  return localStorage.getItem('wdd231_course_filter') || 'all';
 }
 
-document.getElementById('all').addEventListener('click', () => displayCourses(courses));
-document.getElementById('cse').addEventListener('click', () => displayCourses(courses.filter(c => c.subject === 'CSE')));
-document.getElementById('wdd').addEventListener('click', () => displayCourses(courses.filter(c => c.subject === 'WDD')));
+function saveFilter(filter) {
+  localStorage.setItem('wdd231_course_filter', filter);
+}
 
-displayCourses(courses);
+function displayCourses(filteredCourses) {
+  if (!courseListContainer || !totalCreditsContainer) return;
 
-document.getElementById('currentyear').textContent = new Date().getFullYear();
-document.getElementById('lastModified').textContent = `Last Modification: ${document.lastModified}`;
+  courseListContainer.innerHTML = '';
+  filteredCourses.forEach((course) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `course-card${course.completed ? ' completed' : ''}`;
+    card.dataset.courseNumber = `${course.subject}${course.number}`;
+    card.innerHTML = `<h3>${course.subject} ${course.number}</h3><p>${course.title}</p><p>Credits: ${course.credits}</p>`;
+    courseListContainer.appendChild(card);
+  });
+
+  const totalCredits = filteredCourses.reduce((sum, course) => sum + course.credits, 0);
+  totalCreditsContainer.textContent = `Total Credits: ${totalCredits}`;
+}
+
+function applyFilter(filter) {
+  const filteredCourses = filter === 'all'
+    ? courses
+    : courses.filter((course) => course.subject === filter.toUpperCase());
+
+  displayCourses(filteredCourses);
+  saveFilter(filter);
+
+  filterButtons.forEach((button) => {
+    button.classList.toggle('active', button.id === filter);
+  });
+}
+
+async function loadCourses() {
+  try {
+    const response = await fetch('scripts/courses.json');
+    if (!response.ok) throw new Error(`Course data request failed: ${response.status}`);
+    courses = await response.json();
+    applyFilter(getSavedFilter().toLowerCase() || 'all');
+  } catch (error) {
+    if (courseListContainer) {
+      courseListContainer.innerHTML = '<p role="alert">Course data could not be loaded. Please refresh the page.</p>';
+    }
+    console.error(error);
+  }
+}
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => applyFilter(button.id));
+});
+
+courseListContainer?.addEventListener('click', (event) => {
+  const card = event.target.closest('[data-course-number]');
+  if (!card || !dialog || !dialogContent) return;
+
+  const course = courses.find((item) => `${item.subject}${item.number}` === card.dataset.courseNumber);
+  if (!course) return;
+
+  dialogContent.innerHTML = `
+    <p class="eyebrow">${course.completed ? 'Completed course' : 'In progress'}</p>
+    <h2>${course.subject} ${course.number}</h2>
+    <p>${course.title}</p>
+    <p>Credits: ${course.credits}</p>`;
+  dialog.showModal();
+});
+
+if (dialogClose && dialog) {
+  dialogClose.addEventListener('click', () => dialog.close());
+}
+
+if (dialog) {
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+const currentYear = document.querySelector('#currentyear');
+const lastModified = document.querySelector('#lastModified');
+if (currentYear) currentYear.textContent = new Date().getFullYear();
+if (lastModified) lastModified.textContent = `Last Modification: ${document.lastModified}`;
+
+loadCourses();
+
+export { courses, displayCourses, applyFilter };

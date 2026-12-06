@@ -34,5 +34,5 @@
   }
 
   .button:hover,
-  .btn-save:hover { background-color: var(--brand-hover); }
+  .btn-save:hover { background-color: var(--pink-dark); }
 }
